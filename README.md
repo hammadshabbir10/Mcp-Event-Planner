@@ -1,4 +1,89 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/8O-dksDO)
+
+## Solution Summary
+- Model: Local Ollama (tested with gemma3:1b via `OLLAMA_MODEL`)
+- State: `goal`, `plan`, `current_step`, `results`
+- Planner: LLM generates JSON plan with tool names and args
+- Executor: runs one step at a time, calls MCP tools when present, otherwise uses LLM
+- Tools: search (Tavily), math, weather MCP servers
+- Run: `python main.py "Plan an outdoor event for 150 people: calculate tables/chairs, find average ticket price, check weather, and summarize."`
+
+## Sample Run Output (Chicago, 150 attendees)
+
+Command
+
+```
+python main.py "Plan an outdoor event for 150 people in Chicago: calculate tables/chairs, find average ticket price, check weather, and summarize."
+```
+
+Plan (5 steps)
+1. Determine Event Type and Theme
+2. Calculate Tables/Chairs Needed
+3. Find Average Ticket Price for Chicago Events
+4. Check Weather Forecast for Chicago
+5. Create a Summary Report
+
+Step 1 — Determine Event Type and Theme
+- Event Type: Outdoor Event (likely a festival, picnic, or gathering)
+- Event Theme: Neutral Outdoor Theme – “Summer Gatherings” or “Community Connection”
+
+Step 2 — Calculate Tables/Chairs Needed
+- ceil(150/8) = 19.0
+- Tables needed = 19
+- Chairs needed = 150
+
+Step 3 — Find Average Ticket Price for Chicago Events
+- Estimated ticket price: $278.37
+
+Step 4 — Check Weather Forecast for Chicago
+- 2026-04-02: Rainy, High 19.8C / Low 3.2C
+- 2026-04-03: Rainy, High 16.5C / Low 4.3C
+- 2026-04-04: Rainy, High 15.6C / Low 5.9C
+
+Step 5 — Create a Summary Report
+- Goal: Plan an outdoor event for 150 people in Chicago
+- Event Type: Outdoor event
+- Theme: “Summer Gatherings” or “Community Connection”
+- Tables/Chairs: 19 tables, 150 chairs
+- Ticket Price: $278.37 (average from extracted listings)
+- Weather: Rainy forecast over 3 days
+
+## Sample Run Output (Sydney, 60 attendees)
+
+Command
+
+```
+python main.py "Plan a beach cleanup event for 60 people in Sydney: compute tables/chairs, find average ticket price, check weather, and summarize."
+```
+
+Plan (7 steps)
+1. Determine the required number of tables and chairs for 60 people.
+2. Research average ticket price for beach cleanup events in Sydney.
+3. Check the weather forecast for Sydney for the event date.
+4. Calculate the total estimated cost for supplies (trash bags, gloves, first aid, etc.).
+5. Determine the total cost of supplies.
+6. Calculate the average ticket price for the event.
+7. Summarize the event plan: Tables, chairs, weather, ticket price, and estimated cost.
+
+Step 1 — Tables/Chairs
+- ceil(60/8) = 8.0
+- Tables needed = 8
+- Chairs needed = 60
+
+Step 2/6 — Ticket Price (combined search)
+- Estimated ticket price: $91.77
+
+Step 3 — Weather Forecast (Sydney)
+- 2026-04-03: Cloudy, High 24.4C / Low 15.6C
+- 2026-04-04: Cloudy, High 20.8C / Low 16.0C
+- 2026-04-05: Rainy, High 20.4C / Low 15.9C
+
+Step 7 — Summary (brief)
+- Event Type: Beach cleanup
+- Location: Sydney, NSW, Australia
+- Attendance: 60 people
+- Tables/Chairs: 8 tables, 60 chairs
+- Ticket Price: $91.77 (average from extracted listings)
 Quiz: Convert Planner–Executor Agent to LangGraph
 Objective
 
